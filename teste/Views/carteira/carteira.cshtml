@@ -1,0 +1,173 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    <!DOCTYPE html>
+    <html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gestão de Carteiras</title>
+        <style>
+            /* Estilização Geral */
+            body {
+                font-family: 'Inter', system-ui, -apple-system, sans-serif;
+                background-color: #f3f4f6;
+                display: flex;
+                justify-content: center;
+                padding: 50px 20px;
+                margin: 0;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 800px;
+                background: #ffffff;
+                padding: 25px;
+                border-radius: 12px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+
+            .header-area {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+            }
+
+            h2 {
+                margin: 0;
+                color: #111827;
+                font-size: 22px;
+            }
+
+            #buscaCarteira {
+                padding: 10px 15px;
+                border: 1px solid #d1d5db;
+                border-radius: 8px;
+                width: 250px;
+                outline: none;
+                transition: border-color 0.2s;
+            }
+
+                #buscaCarteira:focus {
+                    border-color: #2563eb;
+                    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+                }
+
+            /* Tabela */
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            th {
+                text-align: left;
+                background-color: #f9fafb;
+                color: #4b5563;
+                font-size: 13px;
+                text-transform: uppercase;
+                padding: 12px 15px;
+                border-bottom: 2px solid #e5e7eb;
+            }
+
+            td {
+                padding: 15px;
+                border-bottom: 1px solid #f3f4f6;
+                color: #374151;
+                font-size: 15px;
+            }
+
+            tr:hover {
+                background-color: #f9fafb;
+            }
+
+            /* Status Ativa/Inativa */
+            .status-badge {
+                padding: 4px 12px;
+                border-radius: 20px;
+                font-size: 12px;
+                font-weight: 600;
+            }
+
+            .ativa-sim {
+                background-color: #dcfce7;
+                color: #15803d;
+            }
+
+            .ativa-nao {
+                background-color: #fee2e2;
+                color: #b91c1c;
+            }
+
+            .codigo-text {
+                font-family: monospace;
+                color: #6b7280;
+                font-weight: bold;
+            }
+        </style>
+    </head>
+    <body>
+
+        <div class="container">
+            <div class="header-area">
+                <h2>Carteiras de Investimento</h2>
+                <input type="text" id="buscaCarteira" placeholder="Procurar carteira...">
+            </div>
+
+            <table id="tabelaCarteira">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nome da Carteira</th>
+                        <th>Ativa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="codigo-text">CRT-001</td>
+                        <td>Ações Dividendos</td>
+                        <td><span class="status-badge ativa-sim">Sim</span></td>
+                    </tr>
+                    <tr>
+                        <td class="codigo-text">CRT-002</td>
+                        <td>Renda Fixa Conservadora</td>
+                        <td><span class="status-badge ativa-sim">Sim</span></td>
+                    </tr>
+                    <tr>
+                        <td class="codigo-text">CRT-003</td>
+                        <td>Cripto High Risk</td>
+                        <td><span class="status-badge ativa-nao">Não</span></td>
+                    </tr>
+                    <tr>
+                        <td class="codigo-text">CRT-004</td>
+                        <td>Fundo Imobiliário (FIIs)</td>
+                        <td><span class="status-badge ativa-sim">Sim</span></td>
+                    </tr>
+                    <tr>
+                        <td class="codigo-text">CRT-005</td>
+                        <td>Tesouro Direto 2029</td>
+                        <td><span class="status-badge ativa-nao">Não</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <script>
+            // Lógica de Busca em Tempo Real
+            const inputBusca = document.getElementById('buscaCarteira');
+            const linhasTabela = document.querySelectorAll('#tabelaCarteira tbody tr');
+
+            inputBusca.addEventListener('input', () => {
+                const termo = inputBusca.value.toLowerCase();
+
+                linhasTabela.forEach(linha => {
+                    const texto = linha.innerText.toLowerCase();
+                    linha.style.display = texto.includes(termo) ? "" : "none";
+                });
+            });
+        </script>
+
+    </body>
+    </html>
+}
